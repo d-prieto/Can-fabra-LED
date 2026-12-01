@@ -1,0 +1,49 @@
+
+# Online Python - IDE, Editor, Compiler, Interpreter
+arxiu = open("txt.txt")
+numeros = list()
+for linea in arxiu:
+    numeros.append(int(linea.strip()))
+    print(linea)
+print(numeros)
+numunicos = list()
+for numero in numeros:
+    if numero not in numunicos:
+        numunicos.append(numero)
+print(numunicos)
+
+timesappeared = list()
+
+for numero in numunicos:
+    count = numeros.count(numero)
+    timesappeared.append(count)
+    print(numero, "apareix", count, "vegades")
+
+maxim = timesappeared[0]
+maxim_index = 0
+for index in range(len(timesappeared)):
+    if timesappeared[index]>maxim:
+        maxim = timesappeared[index]
+        maxim_index = index
+print(maxim_index, numunicos[maxim_index])
+maxim1 = numunicos[maxim_index]
+timesappeared[maxim_index]=0
+maxim = timesappeared[0]
+maxim_index = 0
+for index in range(len(timesappeared)):
+    if timesappeared[index]>maxim:
+        maxim = timesappeared[index]
+        maxim_index = index
+print(maxim_index, numunicos[maxim_index])
+maxim2 = numunicos[maxim_index]
+timesappeared[maxim_index]=0
+maxim = timesappeared[0]
+maxim_index = 5
+for index in range(len(timesappeared)):
+    if timesappeared[index]>maxim:
+        maxim = timesappeared[index]
+        maxim_index = index
+print(maxim_index, numunicos[maxim_index])
+maxim3 = numunicos[maxim_index]
+print(maxim3*maxim1*maxim2)
+    
